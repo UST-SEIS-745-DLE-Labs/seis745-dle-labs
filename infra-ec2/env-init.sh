@@ -37,7 +37,10 @@ SECURITY_GROUP_ID=`aws ec2 describe-security-groups --group-names "${LAB_EC2_NAM
 aws ec2 authorize-security-group-ingress --group-id ${SECURITY_GROUP_ID} --protocol tcp --port 9443 --cidr "${CLIENT_IP}${CIDR_SUFFIX}" --no-cli-pager # NiFi
 aws ec2 authorize-security-group-ingress --group-id ${SECURITY_GROUP_ID} --protocol tcp --port 7474 --cidr "${CLIENT_IP}${CIDR_SUFFIX}" --no-cli-pager # Neo4j Console
 aws ec2 authorize-security-group-ingress --group-id ${SECURITY_GROUP_ID} --protocol tcp --port 7687 --cidr "${CLIENT_IP}${CIDR_SUFFIX}" --no-cli-pager # Neo4j Bolt
-aws ec2 authorize-security-group-ingress --group-id ${SECURITY_GROUP_ID} --protocol tcp --port 22 --cidr "${CODESPACE_IP}/32" --no-cli-pager
+aws ec2 authorize-security-group-ingress --group-id ${SECURITY_GROUP_ID} --protocol tcp --port 5601 --cidr "${CLIENT_IP}${CIDR_SUFFIX}" --no-cli-pager # Elastic Kibana
+aws ec2 authorize-security-group-ingress --group-id ${SECURITY_GROUP_ID} --protocol tcp --port 9200 --cidr "${CLIENT_IP}${CIDR_SUFFIX}" --no-cli-pager # Elastic Web 
+aws ec2 authorize-security-group-ingress --group-id ${SECURITY_GROUP_ID} --protocol tcp --port 5044 --cidr "${CODESPACE_IP}/32" --no-cli-pager # Elastic Logstash Beats Listener
+aws ec2 authorize-security-group-ingress --group-id ${SECURITY_GROUP_ID} --protocol tcp --port 22 --cidr "${CODESPACE_IP}/32" --no-cli-pager # SSH
 
 aws ec2 run-instances --image-id ami-06e46074ae430fba6 --count 1 --instance-type t2.large --key-name ${LAB_KEY_NAME} --security-group-ids ${SECURITY_GROUP_ID} --iam-instance-profile Name=LabInstanceProfile --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=${LAB_EC2_NAME}}]" --output text --no-cli-pager
 
