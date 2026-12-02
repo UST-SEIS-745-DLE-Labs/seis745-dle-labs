@@ -28,37 +28,27 @@ Infrastructure is managed in a separate repo folder for reusability.  This lab r
 
 ## Section 3: Open an SSH session with your running EC2 instance and install the Elastic stack
 
-1.  <img src="./media/image2.png" style="width:7.47917in;height:2.42639in" alt="A screenshot of a computer Description automatically generated" />Connect to your EC2 instance by running the following commands:
+1.  Connect to your EC2 instance by running the following commands:
 
-2.  For the next few steps, copy/paste relevant commands from the elk_lab.sh file included in this lab. We will start by installing elasticsearch and starting it as a service.
+> <img src="./media/image2.png" alt="A screenshot of a computer Description automatically generated" />
 
-> <img src="./media/image3.png" style="width:5.30039in;height:4.44984in" alt="A screenshot of a computer Description automatically generated" />
+2.  For the next few steps, copy/paste relevant commands from the start-elastic-kibana-beats.sh file included in this lab. We will start by installing elasticsearch and starting it as a service.
+
+> <img src="./media/image3.png" alt="A screenshot of a computer Description automatically generated" />
 
 3.  Wait for elasticsearch to be up and running. To test that the Elasticsearch daemon is up and running, try sending a request to elasticsearch on port 9200.
 
-> <img src="./media/image4.png" style="width:4.53866in;height:3.80113in" alt="A screenshot of a computer Description automatically generated" />
+> <img src="./media/image4.png" alt="A screenshot of a computer Description automatically generated" />
 
 4.  Next, we will install and start Kibana.
 
-> <img src="./media/image5.tiff" style="width:6.5in;height:0.78819in" />
-
-5.  Wait two minutes until Kibana is up. Check this in your web browser at the URL printed to standard out.  It should look something like this (with your specific EC2 DNS): <http://ec2-123-231-123-231.compute-1.amazonaws.com:5601> 
-
-6.  Finally, let’s get Metricbeats up and running so that we can analyze some performance dashboards.
-
-> <img src="./media/image6.tiff" style="width:6.5in;height:0.93333in" alt="A screenshot of a cell phone Description automatically generated" />
+> <img src="./media/image5.png"  />
 
 ## Section 4: Access Kibana through your web browser
 
-1.  Next, open the kibana Console through your browser. Use the host name for your instance and port 5601 (e.g., <http://ec2-123-231-123-231.compute-1.amazonaws.com:5601>).
+1.  Wait until Kibana is up, then open the kibana Console through your browser. Use the host name for your instance and port 5601 (e.g., <http://ec2-123-231-123-231.compute-1.amazonaws.com:5601>).
 
-<img src="./media/image7.tiff" style="width:6.5in;height:2.71111in" alt="A screenshot of a social media post Description automatically generated" />
-
-2.  In Kibana, navigate to Dashboard and search for "\[Metricbeat System\] Host overview ECS"
-
-<img src="./media/image8.tiff" style="width:5.5in;height:2.3945in" alt="A screenshot of a cell phone Description automatically generated" />
-
-3.  Explore that dashboard. Note that the dashboards and data are generated from the Metricsbeat agent that we installed on our EC2 instance. It collects data from our EC2 instance and sends it to Elasticsearch / Kibana.
+<img src="./media/image7.png" alt="A screenshot of a social media post Description automatically generated" />
 
 ## Section 5: Loading the Shakespeare dataset into Kibana
 
@@ -88,9 +78,8 @@ Infrastructure is managed in a separate repo folder for reusability.  This lab r
 
 4.  Wow, that's not very interesting. Navigate to the command terminal for your ec2 instance and let's download Shakespeare lines. Note that this roughly follows instructions posted here: [<u>https://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html</u>](https://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html).
 
-> <img src="./media/image11.png" style="width:6.5in;height:1.21875in" />
->
-> <img src="./media/image12.png" style="width:5.19792in;height:0.5625in" />
+> <img src="./media/image11.png"  />
+
 
 5.  Back in the Kibana Dev Tools Console create the following mapping for the Shakespeare dataset. Note that each document contains the speaker, the name of the play, a line ID, and a speech number. Implicitly each entry also includes a full-text property called "text_entry".
 
@@ -116,8 +105,6 @@ Infrastructure is managed in a separate repo folder for reusability.  This lab r
 >
 > }
 
-**\**
-
 6.  After creating the mapping, your output should look like the following:
 
 <img src="./media/image13.png" style="width:6.5in;height:2.52083in" />
@@ -130,7 +117,7 @@ Infrastructure is managed in a separate repo folder for reusability.  This lab r
 
 8.  Back in your shell session, leverage the Elasticsearch bulk API to load the Shakespeare data (this command is included in this lab's bash file):.
 
-<img src="./media/image15.png" style="width:6.5in;height:0.4375in" />
+<img src="./media/image15.png" />
 
 9.  Query indices one last time to verify that the Shakespeare data was loaded:
 
@@ -138,7 +125,7 @@ Infrastructure is managed in a separate repo folder for reusability.  This lab r
 >
 > <img src="./media/image16.png" style="width:6.5in;height:1.22917in" />
 
-**<u>Section 3: Querying the Shakespeare dataset</u>**
+## Section 6: Querying the Shakespeare dataset</u>**
 
 1.  Perform another 'match all' query from the Kibana Dev Tools Console, this time specifically on the Shakespeare index:
 
@@ -355,6 +342,9 @@ GET /\_search
 > }
 >
 > <img src="./media/image24.png" style="width:6.61458in;height:4.37083in" />}
+
+## Section 7: Tearing down lab resources
+Back in the infra-ec2, execute the env-destroy.sh script from start to finish to tear down lab resources once you are finished.  
 
 ## Conclusion
 

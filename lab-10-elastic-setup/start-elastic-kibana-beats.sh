@@ -33,16 +33,14 @@ echo "server.host: 0.0.0.0" >> /etc/kibana/kibana.yml
 chkconfig --add kibana
 service kibana start
 
+TOKEN=`curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600"`
+EC2_DNS=`curl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-hostname`
+
 echo "Kibana URL - http://${EC2_DNS}:5601"
 
 # Access Kibana on port 5601 of your EC2 Instance before moving on.
 
-# Install and start Metricbeat
-rpm -i https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-7.6.2-x86_64.rpm
-metricbeat setup
-service metricbeat start
-
-# In Kibana, navigate to Dashboard and search for "[Metricbeat System] Host overview ECS"
+# Removed metricbeat setup due to last minute issues
 
 # https://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html
 # Download some sample data, including the Shakespeare full-text dataset:
